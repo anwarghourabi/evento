@@ -1,0 +1,224 @@
+<!-- <header class="site-header" [class.sticky]="isSticky" [class.hidden]="isHidden">
+  <div class="brand">
+    <h1>Evento</h1>
+  </div>
+
+  <nav class="nav-desktop">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/ateliers" routerLinkActive="active">Ateliers</a>
+    <a routerLink="/formations" routerLinkActive="active">Formations</a>
+    <a routerLink="/clubs" routerLinkActive="active">Clubs</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="btn-user" (click)="openUserPopup()">Qui êtes-vous ?</button>
+    <button class="hamburger" aria-label="Menu" (click)="toggleNav()" [attr.aria-expanded]="navOpen" aria-controls="mobile-navigation">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div> -->
+
+
+  <!-- Mobile nav overlay -->
+  <!-- <div class="mobile-nav" id="mobile-navigation" *ngIf="navOpen" role="dialog" aria-modal="true">
+    <div class="mobile-nav-panel">
+    <button class="mobile-close" aria-label="Fermer le menu" (click)="closeNav()"><i class="fa-solid fa-xmark"></i></button>
+      <a routerLink="/home" (click)="closeNav()">Accueil</a>
+      <a routerLink="/ateliers" (click)="closeNav()">Ateliers</a>
+      <a routerLink="/formations" (click)="closeNav()">Formations</a>
+      <a routerLink="/clubs" (click)="closeNav()">Clubs</a>
+    </div>
+  </div>
+</header> -->
+
+<!-- User choice modal -->
+<div class="user-choice-backdrop" *ngIf="showUserChoice" (click)="closeUserChoice()">
+  <div class="user-choice-modal" (click)="$event.stopPropagation()">
+    <h3>Qui êtes-vous ?</h3>
+    <p>Choisissez votre profil pour continuer</p>
+    <div class="choice-buttons">
+      <a class="btn choice-btn" routerLink="/signupuser" (click)="closeUserChoice()">Utilisateur</a>
+      <a class="btn choice-btn" routerLink="/signup" (click)="closeUserChoice()">Organisateur</a>
+    </div>
+    <button class="close-btn" (click)="closeUserChoice()">Annuler</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-text">
+    <h4>Votre Portail</h4>
+    <h1>L'Épicentre de la Vie Scolaire</h1>
+    <p>
+      Plongez dans un univers d'apprentissages, de partages et de créativité
+      avec nos ateliers, formations et clubs scolaires.
+    </p>
+  </div>
+
+  <img src="https://picsum.photos/600/400?school" alt="School" />
+</div>
+<!-- CE QUI VOUS ATTEND SECTION -->
+<section class="what-awaits themed-section">
+  <div class="section-header">
+    <span class="section-label">À Découvrir</span>
+    <h2>Ce Qui Vous Attend</h2>
+  </div>
+  <div class="awaits-list">
+    <div class="await-item atelier">
+      <div class="icon-bubble atelier"><i class="fa-solid fa-paint-brush"></i></div>
+      <div class="await-content">
+        <h3>Ateliers</h3>
+        <p>Libérez votre potentiel créatif avec nos sessions pratiques. Apprenez de nouvelles compétences dans une ambiance conviviale et stimulante.</p>
+      </div>
+    </div>
+    <div class="await-item formation">
+      <div class="icon-bubble formation"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="await-content">
+        <h3>Formations</h3>
+        <p>Perfectionnez votre savoir-faire. Nos programmes sont conçus pour vous propulser vers l'excellence académique et professionnelle.</p>
+      </div>
+    </div>
+    <div class="await-item club">
+      <div class="icon-bubble club"><i class="fa-solid fa-users"></i></div>
+      <div class="await-content">
+        <h3>Clubs</h3>
+        <p>Trouvez votre tribu ! Rejoignez des groupes passionnés par des centres d’intérêt communs et vivez des expériences inoubliables.</p>
+      </div>
+    </div>
+    <div class="await-item event">
+      <div class="icon-bubble event"><i class="fas fa-calendar-alt"></i></div>
+      <div class="await-content">
+        <h3>Événements</h3>
+        <p>Soyez au cœur de l'action. Ne manquez aucun rassemblement, conférence ou fête qui anime notre communauté scolaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <h2>Questions Fréquentes</h2>
+
+  <div class="faq-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="faq-image">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800" alt="FAQ Image">
+    </div>
+
+    <!-- RIGHT FAQ LIST -->
+    <div class="faq-list">
+
+      <div class="faq-item" *ngFor="let item of faq; let i = index">
+        <div class="faq-question"
+             role="button"
+             tabindex="0"
+             (click)="toggleFAQ(i)"
+             (keydown.enter)="toggleFAQ(i)"
+             (keydown.space)="toggleFAQ(i); $event.preventDefault()"
+             [attr.aria-expanded]="item.open"
+             [attr.aria-controls]="'faq-answer-' + i">
+          <span class="faq-label">{{ item.question }}</span>
+          <span class="faq-icon" aria-hidden="true">
+            <i [ngClass]="item.open ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"></i>
+          </span>
+        </div>
+
+        <div class="faq-answer" *ngIf="item.open" [attr.id]="'faq-answer-' + i">
+          <p>{{ item.answer }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Events Section: Formations & Soirées -->
+<section class="events-section">
+
+  <h2 class="title">Formations & Soirées</h2>
+
+  <div class="events-grid">
+
+    <div class="event-card" *ngFor="let e of events">
+
+      <img [src]="e.image" alt="event" class="event-image">
+
+      <h3 class="event-title">{{ e.title }}</h3>
+      <p class="event-date">{{ e.date }}</p>
+      <p class="event-description">{{ e.description }}</p>
+
+      <button class="reserve-btn">Réserver</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Testimonials / Témoignages -->
+<section class="temoignages-section">
+
+  <button class="label-btn">Ce Qu'ils Disent</button>
+  <h2>La Parole à Nos Participants</h2>
+
+  <div class="cards-container">
+
+    <div class="card" *ngFor="let t of temoignages">
+
+      <div class="avatar-wrapper">
+        <img [src]="t.image" class="avatar" alt="Avatar">
+      </div>
+
+      <h3>{{ t.name }}</h3>
+      <span class="role">{{ t.role }}</span>
+
+      <p class="message">
+        {{ t.message }}
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOPS SECTION -->
+<section class="tops-section">
+  <h2>Nos Tops</h2>
+  <div class="cards-container">
+    <div class="card" *ngFor="let item of tops">
+      <div class="card-tag">{{ item.category }}</div>
+      <img [src]="item.image" class="card-img" alt="Top Event">
+      <div class="card-content">
+        <div class="price">{{ item.price }}€</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <button class="btn-inscrire">S'inscrire</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  © 2025 Evento — Tous droits réservés
+</footer>
+
+<!-- Floating action menu (FAB) -->
+<div class="floating-menu" [class.open]="floatingMenuOpen">
+  <button class="fab" (click)="toggleFloatingMenu()" aria-label="Ouvrir le menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <div class="fab-menu" *ngIf="floatingMenuOpen">
+    <a routerLink="/home" (click)="floatingMenuOpen=false">Accueil</a>
+    <a routerLink="/ateliers" (click)="floatingMenuOpen=false">Ateliers</a>
+    <a routerLink="/formations" (click)="floatingMenuOpen=false">Formations</a>
+    <a routerLink="/clubs" (click)="floatingMenuOpen=false">Clubs</a>
+    <a routerLink="/login" (click)="floatingMenuOpen=false">Se connecter</a>
+  </div>
+</div>
+
