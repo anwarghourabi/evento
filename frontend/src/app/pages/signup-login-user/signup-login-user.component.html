@@ -3,22 +3,22 @@
   <!-- FORM SIGNUP (Étape 1) -->
   <div class="form-container sign-up" *ngIf="!showVerification">
     <form>
-      <h1>Create Account</h1>
+      <h1>Créer votre compte</h1>
       <div class="social-icons">
         <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
       </div>
-      <span>or use your email for registration</span>
-      <input type="text" placeholder="firstname" name="firstname" [(ngModel)]="signupData.firstname">
-      <input type="text" placeholder="lastname" name="lastname" [(ngModel)]="signupData.lastname">
-      <input type="email" placeholder="Email" name="email" [(ngModel)]="signupData.email">
+      <span>ou inscrivez-vous avec votre email</span>
+      <input type="text" placeholder="firstname" name="firstname"required autocomplete="name" [(ngModel)]="signupData.firstname">
+      <input type="text" placeholder="lastname" name="lastname" required autocomplete="name" [(ngModel)]="signupData.lastname">
+      <input type="email" placeholder="Email" name="email" required autocomplete="email" [(ngModel)]="signupData.email">
       <input type="tel" placeholder="Numéro de téléphone" name="phone_number" [(ngModel)]="signupData.phone_number">
-      <input type="password" placeholder="Password" name="password" [(ngModel)]="signupData.password">
-      <input type="password" placeholder="Confirm Password" name="confirmPassword" [(ngModel)]="signupData.confirmPassword">
+      <input type="password" placeholder="Password" name="password"  required autocomplete="new-password" [(ngModel)]="signupData.password">
+      <input type="password" placeholder="Confirm Password" name="confirmPassword"  required autocomplete="new-password" [(ngModel)]="signupData.confirmPassword">
 
-      <button type="button" (click)="onSignup()">Sign Up</button>
+      <button type="button" (click)="onSignup()">Créer mon compte</button>
 
       <p class="error" *ngIf="error">{{ error }}</p>
       <p class="message" *ngIf="message">{{ message }}</p>
@@ -42,36 +42,34 @@
 
   <div class="form-container sign-in">
     <form>
-      <h1>Sign In</h1>
+      <h1>Connectez-vous</h1>
       <div class="social-icons">
         <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
         <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
       </div>
-      <span>or use your email password</span>
-      <input type="email" placeholder="Email" name="email" [(ngModel)]="loginData.email">
-      <input type="password" placeholder="Password" name="password" [(ngModel)]="loginData.password">
+      <span>ou connectez-vous avec votre email</span>
+      <input type="email" placeholder="Email" name="email"required autocomplete="email" [(ngModel)]="loginData.email">
+      <input type="password" placeholder="Password" name="password"required autocomplete="current-password" [(ngModel)]="loginData.password">
 
-      <a href="#">Forget Your Password?</a>
+      <a href="#">Mot de passe oublié ?</a>
 
-      <button type="button" (click)="onLogin()">Sign In</button>
+      <button type="button" (click)="onLogin()">Se connecter</button>
     </form>
   </div>
 
   <div class="toggle-container">
     <div class="toggle">
       <div class="toggle-panel toggle-left">
-        <h1>Welcome to Evento! </h1>
-        <p>Connecte-toi pour retrouver tous tes événements, formations et ateliers sur Evento </p>
-        <button class="hidden" id="login">Sign In</button>
+        <h1>Content de vous revoir !</h1>
+        <p>Accédez à votre tableau de bord pour gérer vos inscriptions aux événements, formations et ateliers universitaires</p>
+        <button class="hidden" id="login">Se connecter</button>
       </div>
       <div class="toggle-panel toggle-right">
-        <h1>Hello, Friend!</h1>
-        <p>Prêt·e à vivre des expériences inoubliables ?
-            Crée ton compte sur Evento et accède à toutes nos formations, ateliers et événements exclusifs ! 
-        </p>
-        <button class="hidden" id="register">Sign Up</button>
+        <h1>Rejoignez Evento</h1>
+        <p>Votre plateforme complète pour découvrir et participer aux événements universitaires qui boosteront votre parcours académique</p>
+        <button class="hidden" id="register">Créer un compte</button>
       </div>
     </div>
   </div>

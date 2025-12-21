@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-home',
@@ -111,7 +112,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       date: "2024-12-15",
       description:
         "Maîtrisez les technologies web de demain. Un atelier intensif pour bâtir des applications complètes.",
-      image: "assets/fullstak.jpg"
+      image: "assets/images/fullstak.jpg"
     },
     {
       title: "Conférence : L'IA au Service de la Créativité",

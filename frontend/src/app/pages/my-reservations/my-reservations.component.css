@@ -1,0 +1,480 @@
+/* my-reservations.component.css */
+
+/* ==================================================== */
+/* GLOBAL PAGE */
+/* ==================================================== */
+
+.page {
+  padding: 0;
+  margin: 0;
+  font-family: "Inter", "Poppins", -apple-system, sans-serif;
+  background: #fafbfd;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated gradient background */
+.page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  background: linear-gradient(135deg, #a8c0ff 0%, #c5d4f7 50%, #e9d5ff 100%);
+  z-index: 0;
+  opacity: 1;
+}
+
+.page::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(168, 192, 255, 0.2), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(233, 213, 255, 0.2), transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { opacity: 0.2; transform: translateY(0px); }
+  50% { opacity: 0.3; transform: translateY(-20px); }
+}
+
+.page > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==================================================== */
+/* HERO SECTION */
+/* ==================================================== */
+
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.title span:first-child {
+  color: white;
+  display: block;
+}
+
+.title .gradient {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #fb7185 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ==================================================== */
+/* CONTAINER */
+/* ==================================================== */
+
+.container {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 24px 80px;
+}
+
+/* ==================================================== */
+/* EMPTY STATE */
+/* ==================================================== */
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  animation: fadeIn 0.6s ease;
+}
+
+.empty-img {
+  width: 240px;
+  max-width: 100%;
+  opacity: 0.5;
+  margin-bottom: 24px;
+}
+
+.empty p {
+  font-size: 18px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ==================================================== */
+/* LOADING SPINNER */
+/* ==================================================== */
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(129, 140, 248, 0.2);
+  border-top-color: #818cf8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================================================== */
+/* RESERVATIONS LIST */
+/* ==================================================== */
+
+.reservations-list {
+  display: grid;
+  gap: 24px;
+  animation: fadeIn 0.8s ease 0.3s both;
+}
+
+/* ==================================================== */
+/* RESERVATION CARD */
+/* ==================================================== */
+
+.reservation-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUp 0.6s ease backwards;
+}
+
+.reservation-card:nth-child(1) { animation-delay: 0.1s; }
+.reservation-card:nth-child(2) { animation-delay: 0.2s; }
+.reservation-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reservation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: rgba(129, 140, 248, 0.2);
+}
+
+/* ==================================================== */
+/* CARD HEADER */
+/* ==================================================== */
+
+.card-header {
+  padding: 24px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.info-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.type-badge {
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  color: white;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.status-confirmed {
+  background: rgba(52, 211, 153, 0.15);
+  color: #047857;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.status-cancelled {
+  background: rgba(251, 113, 133, 0.15);
+  color: #dc2626;
+  border: 1px solid rgba(251, 113, 133, 0.3);
+}
+
+/* ==================================================== */
+/* CARD CONTENT */
+/* ==================================================== */
+
+.card-content {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.detail {
+  display: flex;
+  gap: 12px;
+}
+
+.detail svg {
+  width: 20px;
+  height: 20px;
+  color: #818cf8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail .label {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail .value {
+  font-size: 15px;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* ==================================================== */
+/* CARD ACTIONS */
+/* ==================================================== */
+
+.card-actions {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  gap: 12px;
+}
+
+/* ==================================================== */
+/* BUTTONS */
+/* ==================================================== */
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 250px;
+  height: 250px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #fb7185 0%, #f472b6 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(251, 113, 133, 0.25);
+  flex: 1;
+}
+
+.btn-cancel:hover {
+  box-shadow: 0 8px 20px rgba(251, 113, 133, 0.35);
+}
+
+/* ==================================================== */
+/* TOAST NOTIFICATIONS */
+/* ==================================================== */
+
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.toast {
+  padding: 16px 24px;
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==================================================== */
+/* ANIMATIONS */
+/* ==================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================================== */
+/* RESPONSIVE */
+/* ==================================================== */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 20px 40px;
+  }
+  
+  .title {
+    font-size: 42px;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+  
+  .toast {
+    min-width: auto;
+  }
+}

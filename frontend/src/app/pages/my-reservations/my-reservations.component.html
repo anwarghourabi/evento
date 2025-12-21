@@ -1,0 +1,171 @@
+<!-- my-reservations.component.html -->
+
+<div class="page">
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1 class="title">
+      <span>Mes </span>
+      <span class="gradient">Réservations</span>
+    </h1>
+    <p class="subtitle">Consultez et gérez vos réservations d'événements.</p>
+  </div>
+
+  <!-- LOADING STATE -->
+  @if (loading()) {
+    <div class="empty">
+      <div class="loading-spinner"></div>
+      <p>Chargement de vos réservations...</p>
+    </div>
+  }
+
+  <!-- ERROR STATE -->
+  @if (error() && !loading()) {
+    <div class="empty">
+      <svg class="empty-img" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="80" fill="#fee2e2" opacity="0.4"/>
+        <circle cx="100" cy="100" r="20" fill="#ef4444"/>
+        <line x1="100" y1="80" x2="100" y2="120" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="100" x2="120" y2="100" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  <!-- EMPTY RESERVATIONS STATE -->
+  @if (!loading() && !error() && reservations().length === 0) {
+    <div class="empty">
+      <svg class="empty-img" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="80" fill="#e0e7ff" opacity="0.4"/>
+        <rect x="70" y="75" width="60" height="60" rx="12" fill="#c7d2fe" opacity="0.6"/>
+        <circle cx="100" cy="105" r="20" fill="#818cf8"/>
+        <line x1="100" y1="85" x2="100" y2="65" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="125" x2="100" y2="145" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="105" x2="60" y2="105" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="105" x2="140" y2="105" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p>Vous n'avez aucune réservation pour le moment.</p>
+    </div>
+  }
+
+  <!-- RESERVATIONS LIST -->
+  @if (!loading() && !error() && reservations().length > 0) {
+    <div class="container">
+      <div class="reservations-list">
+        @for (reservation of reservations(); track reservation.id; let i = $index) {
+          <div class="reservation-card">
+
+            <!-- HEADER -->
+            <div class="card-header">
+              <div class="info-group">
+                <h3>{{ reservation.event_details.title }}</h3>
+                <span class="type-badge">{{ reservation.event_details.type_display }}</span>
+              </div>
+              <div class="status-badge" [class]="'status-' + reservation.status">
+                {{ reservation.status === 'confirmed' ? 'Confirmée' : 'Annulée' }}
+              </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="card-content">
+
+              <!-- DATE & TIME -->
+              <div class="detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                  <line x1="16" x2="16" y1="2" y2="6"/>
+                  <line x1="8" x2="8" y1="2" y2="6"/>
+                  <line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+                <div>
+                  <span class="label">Date et heure</span>
+                  <span class="value">{{ formatDate(reservation.event_details.date_start) }}</span>
+                </div>
+              </div>
+
+              <!-- LOCATION -->
+              <div class="detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div>
+                  <span class="label">Lieu</span>
+                  <span class="value">{{ reservation.event_details.lieu }}</span>
+                </div>
+              </div>
+
+              <!-- ORGANIZER -->
+              <div class="detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <div>
+                  <span class="label">Organisateur</span>
+                  <span class="value">{{ reservation.event_details.organizer_name }}</span>
+                </div>
+              </div>
+
+              <!-- RESERVATION DATE -->
+              <div class="detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <div>
+                  <span class="label">Réservée le</span>
+                  <span class="value">{{ formatDate(reservation.date_particip) }}</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="card-actions">
+              @if (reservation.status === 'confirmed') {
+                <button
+                  class="btn btn-cancel"
+                  (click)="cancelReservation(reservation.event, i)"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                  </svg>
+                  <span>Annuler la réservation</span>
+                </button>
+              }
+            </div>
+
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container">
+    @for (t of notifications(); track $index) {
+      <div
+        class="toast"
+        [class.success]="t.type === 'success'"
+        [class.error]="t.type === 'error'"
+      >
+        @if (t.type === 'success') {
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" x2="12" y1="8" y2="12"/>
+            <line x1="12" x2="12.01" y1="16" y2="16"/>
+          </svg>
+        }
+        <span>{{ t.message }}</span>
+      </div>
+    }
+  </div>
+
+</div>

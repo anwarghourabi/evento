@@ -119,7 +119,7 @@ export class SignupLoginComponent implements OnInit {
       //   this.router.navigate(['/']);
       // }
         this.message = "Connexion réussie 🎉";
-        this.router.navigate(['/organizerevents']);
+        this.router.navigate(['/']);
       },
       error: (err) => {
         this.error = err.error?.non_field_errors?.[0] || "Email ou mot de passe incorrect.";

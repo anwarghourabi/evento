@@ -1,8 +1,17 @@
 import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { SignupLoginComponent } from './pages/signup-login/signup-login.component';
+import { SignupLoginUserComponent } from './pages/signup-login-user/signup-login-user.component';
+import { OrganizerComponent } from './pages/organizer/organizer.component';
+import { EventsComponent } from './pages/events/events.component';
+import { MyReservationsComponent } from './pages/my-reservations/my-reservations.component';
 
 export const routes: Routes = [
-  {path: '', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent)},
-  {path: 'signup', loadComponent: () => import('./pages/signup-login/signup-login.component').then(m => m.SignupLoginComponent)},
-  {path: 'signupuser', loadComponent: () => import('./pages/signup-login-user/signup-login-user.component').then(m => m.SignupLoginUserComponent)},
-  {path: 'organizerevents', loadComponent: () => import('./pages/organizer/organizer.component').then(m => m.OrganizerComponent)}
+  { path: '', component: HomeComponent },
+  { path: 'signup', component: SignupLoginComponent },
+  { path: 'signupuser', component: SignupLoginUserComponent },
+  { path: 'organizer', component: OrganizerComponent },
+  { path: 'events', component: EventsComponent },  // <--- page des événements
+  { path: 'my-reservations', component: MyReservationsComponent },
+
 ];

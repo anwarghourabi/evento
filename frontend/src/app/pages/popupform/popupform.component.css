@@ -1,0 +1,533 @@
+/* ============================================
+   POPUP FORMULAIRE - DESIGN MODERNE
+============================================ */
+
+/* Background overlay avec animation */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(12px) saturate(180%);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+  background-color: rgba(15, 23, 42, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: overlayFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px;
+}
+
+@keyframes overlayFadeIn {
+  from { 
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to { 
+    opacity: 1;
+    backdrop-filter: blur(12px) saturate(180%);
+  }
+}
+
+/* Popup box avec effet 3D */
+.popup {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 32px;
+  box-shadow: 
+    0 40px 120px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  animation: popupEntry 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Scrollbar personnalisée pour la popup */
+.popup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+/* Barre de gradient en haut */
+.popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7, #6366f1);
+  background-size: 200% 100%;
+  animation: gradientShift 3s linear infinite;
+  border-radius: 32px 32px 0 0;
+}
+
+/* Effet de lumière subtil */
+.popup::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+@keyframes popupEntry {
+  0% { 
+    transform: scale(0.9) translateY(30px) rotateX(10deg);
+    opacity: 0;
+  }
+  100% { 
+    transform: scale(1) translateY(0) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Titre du formulaire */
+h2 {
+  margin-bottom: 32px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 32px;
+  background: linear-gradient(135deg, #0f172a 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+/* Labels avec style moderne */
+label {
+  font-weight: 700;
+  margin-top: 20px;
+  display: block;
+  color: #1e293b;
+  font-size: 15px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.01em;
+}
+
+/* Premier label sans margin-top */
+label:first-of-type {
+  margin-top: 0;
+}
+
+/* Inputs, select et textarea avec effets */
+input:not([type="file"]), 
+select,
+textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  margin-top: 0;
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+input:not([type="file"]):focus, 
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: white;
+  box-shadow: 
+    0 0 0 4px rgba(99, 102, 241, 0.1),
+    0 8px 24px rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+input:not([type="file"]):hover,
+select:hover,
+textarea:hover {
+  border-color: #cbd5e1;
+  background: white;
+}
+
+/* Style spécifique pour le select */
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+select option {
+  padding: 12px;
+  background: white;
+  color: #1e293b;
+}
+
+select option:disabled {
+  color: #94a3b8;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  max-height: 200px;
+}
+
+/* Input file stylisé */
+input[type="file"] {
+  width: 100%;
+  padding: 16px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  color: #64748b;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+input[type="file"]:hover {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.05);
+  transform: translateY(-2px);
+}
+
+input[type="file"]:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+input[type="file"]::file-selector-button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: all 0.3s;
+  font-size: 13px;
+}
+
+input[type="file"]::file-selector-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Flex row pour dates et heures */
+.flex-row {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+}
+
+.flex-row:first-of-type {
+  margin-top: 0;
+}
+
+.flex-col {
+  flex: 1;
+}
+
+.flex-col label {
+  margin-top: 0;
+}
+
+/* Conteneur des boutons */
+.buttons {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouton Créer - Style principal */
+.btn-submit {
+  flex: 1;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 16px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-submit:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(99, 102, 241, 0.45);
+}
+
+.btn-submit:active {
+  transform: translateY(-1px);
+}
+
+/* Bouton Annuler - Style secondaire */
+.btn-cancel {
+  flex: 1;
+  background: white;
+  color: #64748b;
+  padding: 16px 32px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cancel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f1f5f9;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+
+.btn-cancel:hover {
+  border-color: #cbd5e1;
+  color: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.btn-cancel:hover::before {
+  opacity: 1;
+}
+
+.btn-cancel:active {
+  transform: translateY(0);
+}
+
+/* Placeholder styling */
+input::placeholder,
+select::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Animations d'entrée pour les champs */
+input:not([type="file"]),
+select,
+textarea,
+input[type="file"],
+.flex-row {
+  animation: fieldSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+/* Délais d'animation séquentiels */
+label:nth-of-type(1) ~ input,
+label:nth-of-type(1) ~ select { animation-delay: 0.1s; }
+
+label:nth-of-type(2) ~ input,
+label:nth-of-type(2) ~ select { animation-delay: 0.15s; }
+
+label:nth-of-type(3) ~ input { animation-delay: 0.18s; }
+
+.flex-row:nth-of-type(1) { animation-delay: 0.2s; }
+.flex-row:nth-of-type(2) { animation-delay: 0.22s; }
+
+label:nth-of-type(4) ~ input { animation-delay: 0.24s; }
+label:nth-of-type(5) ~ textarea { animation-delay: 0.26s; }
+label:nth-of-type(6) ~ input[type="file"] { animation-delay: 0.28s; }
+
+.buttons { 
+  animation: fieldSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: 0.32s; 
+}
+
+@keyframes fieldSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation de focus pour les labels */
+label {
+  animation: labelFadeIn 0.4s ease backwards;
+}
+
+label:nth-of-type(1) { animation-delay: 0.05s; }
+label:nth-of-type(2) { animation-delay: 0.1s; }
+label:nth-of-type(3) { animation-delay: 0.15s; }
+label:nth-of-type(4) { animation-delay: 0.2s; }
+label:nth-of-type(5) { animation-delay: 0.25s; }
+label:nth-of-type(6) { animation-delay: 0.3s; }
+
+@keyframes labelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* États de validation */
+input:not([type="file"]):invalid:not(:placeholder-shown):not(:focus),
+select:invalid:not(:focus),
+textarea:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+input:not([type="file"]):valid:not(:placeholder-shown):not(:focus),
+select:valid:not(:focus),
+textarea:valid:not(:placeholder-shown):not(:focus) {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .popup {
+    padding: 32px 24px;
+    border-radius: 28px;
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  label {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .flex-row {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 16px;
+  }
+
+  .flex-col label {
+    margin-top: 16px;
+  }
+
+  .flex-col:first-child label {
+    margin-top: 0;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  input:not([type="file"]),
+  select,
+  textarea {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  select {
+    background-position: right 10px center;
+    background-size: 18px;
+    padding-right: 40px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    width: 100%;
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+
+  input[type="file"] {
+    font-size: 13px;
+    padding: 14px;
+  }
+
+  input[type="file"]::file-selector-button {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+}

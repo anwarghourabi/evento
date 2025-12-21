@@ -1,0 +1,157 @@
+<div class="overlay" (click)="closePopup()">
+  <div class="popup" (click)="$event.stopPropagation()">
+
+    <h2>{{ getTitle() }}</h2>
+
+    <form (ngSubmit)="submitForm()">
+
+      <!-- Titre -->
+      <label for="title">Titre *</label>
+      <input 
+        id="title"
+        type="text" 
+        [(ngModel)]="eventData.title" 
+        name="title" 
+        placeholder="Ex: Atelier de développement web"
+        required 
+      />
+
+      <!-- Type d'événement -->
+      <label for="type">Type d'événement *</label>
+      <select 
+        id="type"
+        [(ngModel)]="eventData.type" 
+        name="type" 
+        required
+      >
+        <option value="" disabled>Choisissez un type</option>
+        <option value="formation">Formation</option>
+        <option value="atelier">Atelier</option>
+        <option value="club">Club</option>
+        <option value="soiree">Soirée</option>
+        <option value="conference">Conférence</option>
+        <option value="seminaire">Séminaire</option>
+        <option value="autre">Autre</option>
+      </select>
+
+      <!-- Lieu -->
+      <label for="location">Lieu *</label>
+      <input 
+        id="location"
+        type="text" 
+        [(ngModel)]="eventData.location" 
+        name="location" 
+        placeholder="Ex: Salle A, Bâtiment principal"
+        required 
+      />
+
+      <!-- Date et heure de début -->
+      <div class="flex-row">
+        <div class="flex-col">
+          <label for="dateStart">Date début *</label>
+          <input 
+            id="dateStart"
+            type="date" 
+            [(ngModel)]="eventData.dateStart" 
+            name="dateStart" 
+            required 
+          />
+        </div>
+        <div class="flex-col">
+          <label for="timeStart">Heure début *</label>
+          <input 
+            id="timeStart"
+            type="time" 
+            [(ngModel)]="eventData.timeStart" 
+            name="timeStart" 
+            required 
+          />
+        </div>
+      </div>
+
+      <!-- Date et heure de fin -->
+      <div class="flex-row">
+        <div class="flex-col">
+          <label for="dateEnd">Date fin *</label>
+          <input 
+            id="dateEnd"
+            type="date" 
+            [(ngModel)]="eventData.dateEnd" 
+            name="dateEnd" 
+            required 
+          />
+        </div>
+        <div class="flex-col">
+          <label for="timeEnd">Heure fin *</label>
+          <input 
+            id="timeEnd"
+            type="time" 
+            [(ngModel)]="eventData.timeEnd" 
+            name="timeEnd" 
+            required 
+          />
+        </div>
+      </div>
+
+      <!-- Nombre de places -->
+      <label for="maxParticipants">Nombre de places disponibles *</label>
+      <input 
+        id="maxParticipants"
+        type="number" 
+        [(ngModel)]="eventData.maxParticipants" 
+        name="maxParticipants" 
+        min="0" 
+        placeholder="Ex: 50 (0 = illimité)"
+        required 
+      />
+
+      <!-- Description -->
+      <label for="description">Description</label>
+      <textarea 
+        id="description"
+        [(ngModel)]="eventData.description" 
+        name="description"
+        placeholder="Décrivez votre événement en quelques mots..."
+      ></textarea>
+
+      <!-- Photo -->
+      <label for="photo">Photo de l'événement</label>
+      
+      <!-- Prévisualisation de l'image -->
+      @if (previewImage) {
+        <div class="image-preview">
+          <img [src]="previewImage" alt="Aperçu">
+          <button type="button" class="btn-remove-image" (click)="removePhoto()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      }
+      
+      <input 
+        id="photo"
+        type="file" 
+        (change)="onPhotoSelected($event)" 
+        accept="image/*" 
+      />
+      
+      @if (mode === 'edit' && currentPhotoUrl && !previewImage) {
+        <p class="current-photo-info">
+          <i class="fas fa-info-circle"></i> 
+          Photo actuelle conservée (vous pouvez la remplacer)
+        </p>
+      }
+
+      <!-- Boutons d'action -->
+      <div class="buttons">
+        <button type="submit" class="btn-submit">
+          {{ getSubmitButtonText() }}
+        </button>
+        <button type="button" class="btn-cancel" (click)="closePopup()">
+          Annuler
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

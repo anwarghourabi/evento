@@ -1,1 +1,213 @@
-<p>organizer works!</p>
+<!-- Mobile nav -->
+@if (navOpen) {
+  <div class="mobile-nav">
+    <a routerLink="/home" routerLinkActive="active" (click)="closeNav()">Accueil</a>
+    <a routerLink="/create" routerLinkActive="active" (click)="closeNav()">Créer</a>
+    <a routerLink="/contact" routerLinkActive="active" (click)="closeNav()">Contact</a>
+  </div>
+}
+
+<!-- HERO SECTION -->
+<section class="hero-section" style="background-image: url('/assets/images/fullstak.jpg');">
+  <div class="hero-card">
+    <h1>Prêt à organiser ?</h1>
+    <p>Donnez vie à vos idées, créez votre événement dès maintenant.</p>
+    <button class="btn-create" (click)="openForm()">Créer un événement</button>
+  </div>
+</section>
+
+<!-- SECTION MES ÉVÉNEMENTS -->
+<section class="events-section-wrapper">
+  <div class="events-header-modern">
+    @if (!isLoadingEvents && slides.length > 0) {
+      <div class="events-count-modern">
+        <span class="count-number">{{ slides.length }}</span>
+        <span class="count-label">{{ slides.length === 1 ? 'événement' : 'événements' }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Loading -->
+  @if (isLoadingEvents) {
+    <div class="loading-container">
+      <div class="loading-spinner-modern">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Chargement de vos événements...</span>
+      </div>
+    </div>
+  }
+
+  <!-- État vide -->
+  @if (slides.length === 0 && !isLoadingEvents) {
+    <div class="empty-state-modern">
+      <i class="fas fa-calendar-plus"></i>
+      <h3>Aucun événement créé</h3>
+      <p>Commencez par créer votre premier événement pour le voir apparaître ici.</p>
+      <button class="btn-create-first-modern" (click)="openForm()">
+        <i class="fas fa-plus"></i> Créer mon premier événement
+      </button>
+    </div>
+  }
+
+  <!-- SLIDER ÉVÉNEMENTS -->
+  @if (slides.length > 0 && !isLoadingEvents) {
+    <div class="options">
+      @for (event of slides; track event.id; let i = $index) {
+        <div
+          class="option"
+          [class.active]="i === currentIndex"
+          [style.background-image]="event.image ? 'url(' + event.image + ')' : 'none'"
+          [style.background-color]="!event.image ? '#e5e7eb' : 'transparent'"
+          (click)="setActive(i)"
+        >
+          <!-- Overlay -->
+          <div class="option-overlay"></div>
+
+          <!-- Boutons d'action (visibles sur slide actif) -->
+          <div class="event-actions-slider" (click)="$event.stopPropagation()">
+            <button 
+              class="action-btn-slider edit-btn-slider" 
+              (click)="openEditPopup(event)"
+              title="Modifier"
+            >
+              <i class="fas fa-edit"></i>
+            </button>
+            <button 
+              class="action-btn-slider delete-btn-slider" 
+              (click)="confirmDelete(event)"
+              title="Supprimer"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+
+          <!-- Icône de fallback si pas d'image -->
+          @if (!event.image) {
+            <div class="image-fallback-slider">
+              <i [class]="event.icon"></i>
+            </div>
+          }
+
+          <!-- CONTENU (visible seulement si actif) -->
+          <div class="label">
+            <div class="event-icon">
+              <i [class]="event.icon"></i>
+            </div>
+
+            <div class="info">
+              <div class="main">{{ event.title }}</div>
+              <div class="sub">{{ event.subtitle }}</div>
+
+              @if (event.lieu) {
+                <div class="meta">
+                  <i class="fas fa-map-marker-alt"></i> {{ event.lieu }}
+                </div>
+              }
+
+              @if (event.date) {
+                <div class="meta">
+                  <i class="fas fa-calendar-alt"></i>
+                  {{ event.date | date:'dd/MM/yyyy à HH:mm' }}
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <h2>Questions Fréquentes</h2>
+
+  <div class="faq-container">
+    <div class="faq-image">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800" alt="FAQ">
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let item of faq; let i = index">
+        <div class="faq-question"
+             role="button"
+             tabindex="0"
+             (click)="toggleFAQ(i)"
+             (keydown.enter)="toggleFAQ(i)"
+             (keydown.space)="toggleFAQ(i); $event.preventDefault()"
+             [attr.aria-expanded]="item.open">
+          <span>{{ item.question }}</span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="faq-answer" *ngIf="item.open">
+          <p>{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="reviews-section">
+  <h2 class="title">Avis de nos organisateurs</h2>
+  <div class="reviews-grid">
+    <div class="review-card" *ngFor="let avis of avisList">
+      <div class="stars">★★★★★</div>
+      <p class="text">"{{ avis.text }}"</p>
+      <h4 class="name">{{ avis.name }}</h4>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP FORMULAIRE (Création ou Édition) -->
+<app-popupform 
+  *ngIf="showPopup" 
+  [mode]="popupMode"
+  [eventToEdit]="selectedEvent"
+  (close)="closeForm()"
+  (save)="popupMode === 'create' ? onSaveEvent($event) : onUpdateEvent($event)"
+></app-popupform>
+
+<!-- Loader pendant la création/modification -->
+@if (isCreatingEvent) {
+  <div class="creation-loader-overlay">
+    <div class="creation-loader-content">
+      <div class="spinner-large">
+        <i class="fas fa-circle-notch fa-spin"></i>
+      </div>
+      <h3>{{ popupMode === 'create' ? 'Création de votre événement...' : 'Mise à jour...' }}</h3>
+      <p>Veuillez patienter</p>
+    </div>
+  </div>
+}
+
+<!-- Modal de confirmation de suppression -->
+@if (showDeleteConfirm) {
+  <div class="delete-confirm-overlay" (click)="cancelDelete()">
+    <div class="delete-confirm-modal" (click)="$event.stopPropagation()">
+      <div class="delete-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3>Confirmer la suppression</h3>
+      <p>Êtes-vous sûr de vouloir supprimer cet événement ?</p>
+      <p class="event-name">"{{ eventToDelete?.title }}"</p>
+      <p class="warning-text">
+        <i class="fas fa-info-circle"></i>
+        Cette action est irréversible
+      </p>
+      <div class="delete-actions">
+        <button class="btn-confirm-delete" (click)="deleteEvent()">
+          <i class="fas fa-trash"></i> Oui, supprimer
+        </button>
+        <button class="btn-cancel-delete" (click)="cancelDelete()">
+          Annuler
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,34 +1,51 @@
-
-#permissions.py
 from rest_framework import permissions
-from rest_framework.permissions import BasePermission
+
+
+class IsOrganizer(permissions.BasePermission):
+    """
+    Permission personnalisée pour vérifier si l'utilisateur a le rôle "organizer"
+    """
+    message = "Vous devez être organisateur pour effectuer cette action."
+
+    def has_permission(self, request, view):
+        if not request.user or not request.user.is_authenticated:
+            return False
+        
+        # Vérifier si l'utilisateur a le rôle "organizer"
+        return request.user.roles.filter(name='organizer').exists()
+
 
 class IsOrganizerOrReadOnly(permissions.BasePermission):
     """
-    Allow creation for authenticated users.
-    Only organizer (or superuser) can modify/delete.
-    Read-only for others.
+    Permission personnalisée :
+    - Lecture autorisée pour tous
+    - Modification/Suppression uniquement pour l'organisateur propriétaire
     """
+    message = "Vous devez être le propriétaire de cet événement pour le modifier."
 
     def has_permission(self, request, view):
-        # Tout utilisateur authentifié peut créer
-        if request.method == 'POST':
-            return request.user and request.user.is_authenticated
-        # GET, HEAD, OPTIONS autorisés pour tous
+        # Lecture autorisée pour tous
         if request.method in permissions.SAFE_METHODS:
             return True
-        return True
+        
+        # Modification nécessite l'authentification
+        return request.user and request.user.is_authenticated
 
     def has_object_permission(self, request, view, obj):
         # Lecture autorisée pour tous
         if request.method in permissions.SAFE_METHODS:
             return True
-        # Modification autorisée seulement pour superuser ou organisateur
-        if request.user and request.user.is_superuser:
-            return True
+        
+        # Vérifier que l'utilisateur est l'organisateur de l'événement
         return obj.organizer == request.user
 
 
-class IsOrganizer(BasePermission):
+class IsOwnerOrReadOnly(permissions.BasePermission):
+    """
+    Permission générique pour propriétaire
+    """
     def has_object_permission(self, request, view, obj):
-        return obj.organizer == request.user
+        if request.method in permissions.SAFE_METHODS:
+            return True
+        
+        return obj.user == request.user or obj == request.user

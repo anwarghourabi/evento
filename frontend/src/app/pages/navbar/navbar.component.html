@@ -1,0 +1,103 @@
+<header class="site-header" [class.sticky]="isSticky" [class.hidden]="isHidden">
+  <div class="brand">
+    <h1 routerLink="/" routerLinkActive="active">Evento</h1>
+  </div>
+
+  <!-- Desktop Navigation -->
+  <nav class="nav-desktop">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+
+    <!-- Utilisateur connecté -->
+    <ng-container *ngIf="auth.user$ | async as user; else guestNav">
+      <!-- Organisateur (a les deux rôles : organizer + user) -->
+      <ng-container *ngIf="auth.isOrganizer(user)">
+        <a routerLink="/organizer" routerLinkActive="active">Espace Organisateur</a>
+        <a routerLink="/events" routerLinkActive="active">Espace User</a>
+      </ng-container>
+
+      <!-- Utilisateur simple (uniquement rôle user) -->
+      <ng-container *ngIf="auth.isOnlyUser(user)">
+        <a routerLink="/ateliers" routerLinkActive="active">about</a>
+        <a routerLink="/formations" routerLinkActive="active">Formations</a>
+        <a routerLink="/clubs" routerLinkActive="active">Clubs</a>
+      </ng-container>
+    </ng-container>
+
+    <!-- Navigation pour invités (non connectés) -->
+    <ng-template #guestNav>
+      <a routerLink="/ateliers" routerLinkActive="active">Ateliers</a>
+      <a routerLink="/formations" routerLinkActive="active">Formations</a>
+      <a routerLink="/clubs" routerLinkActive="active">Clubs</a>
+    </ng-template>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Utilisateur connecté -->
+    <ng-container *ngIf="auth.user$ | async as user; else guest">
+      <span class="user-email">{{ user.email }}</span>
+      <button class="btn-user" (click)="logout()">Déconnexion</button>
+    </ng-container>
+
+    <!-- Non connecté -->
+    <ng-template #guest>
+      <button class="btn-user" (click)="openUserPopup()">Qui êtes-vous ?</button>
+    </ng-template>
+
+    <!-- Burger Menu -->
+    <button class="hamburger" aria-label="Menu"
+            (click)="toggleNav()"
+            [attr.aria-expanded]="navOpen"
+            aria-controls="mobile-navigation">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobile-navigation" *ngIf="navOpen" role="dialog" aria-modal="true">
+    <div class="mobile-nav-panel">
+      <button class="mobile-close" aria-label="Fermer" (click)="closeNav()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <a routerLink="/" (click)="closeNav()">Accueil</a>
+
+      <!-- Utilisateur connecté (mobile) -->
+      <ng-container *ngIf="auth.user$ | async as user; else guestNavMobile">
+        <!-- Organisateur -->
+        <ng-container *ngIf="auth.isOrganizer(user)">
+          <a routerLink="/organizer" (click)="closeNav()">Espace Organisateur</a>
+          <a routerLink="/events" (click)="closeNav()">Espace User</a>
+        </ng-container>
+
+        <!-- Utilisateur simple -->
+        <ng-container *ngIf="auth.isOnlyUser(user)">
+          <a routerLink="/ateliers" (click)="closeNav()">Ateliers</a>
+          <a routerLink="/formations" (click)="closeNav()">Formations</a>
+          <a routerLink="/clubs" (click)="closeNav()">Clubs</a>
+        </ng-container>
+      </ng-container>
+
+      <!-- Navigation pour invités (mobile) -->
+      <ng-template #guestNavMobile>
+        <a routerLink="/ateliers" (click)="closeNav()">Ateliers</a>
+        <a routerLink="/formations" (click)="closeNav()">Formations</a>
+        <a routerLink="/clubs" (click)="closeNav()">Clubs</a>
+      </ng-template>
+    </div>
+  </div>
+</header>
+
+<!-- User Choice Modal -->
+<div class="user-choice-backdrop" *ngIf="showUserChoice" (click)="closeUserChoice()">
+  <div class="user-choice-modal" (click)="$event.stopPropagation()">
+    <h3>Qui êtes-vous ?</h3>
+    <p>Choisissez votre profil pour continuer</p>
+    <div class="choice-buttons">
+      <button class="btn choice-btn" (click)="goToSignupUser()">Utilisateur</button>
+      <button class="btn choice-btn" (click)="goToSignupOrganizer()">Organisateur</button>
+    </div>
+    <button class="close-btn" (click)="closeUserChoice()">Annuler</button>
+  </div>
+</div>
